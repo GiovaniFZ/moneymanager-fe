@@ -1,16 +1,56 @@
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { Text as ButtonText } from '@/components/ui/text'
-import { Text, View } from 'react-native'
+import { Text as ButtonText, Text } from '@/components/ui/text'
+import { Alert, View } from 'react-native'
+import { Controller, useForm } from 'react-hook-form'
+import { User, userSchema } from '../models/User'
+import { zodResolver } from '@hookform/resolvers/zod';
 
 export const LoginView = () => {
+    const { control, handleSubmit, formState: { errors } } = useForm<User>({
+        resolver: zodResolver(userSchema),
+        defaultValues: {
+            name: '',
+            password: ''
+        }
+    });
+
+    const onSubmit = (data: User) => {
+        Alert.alert('Sucesso', `Dados enviados:\n${JSON.stringify(data, null, 2)}`);
+    };
+
     return (
         <View className="flex p-4 gap-4 min-h-screen items-center justify-center">
             <Text className='text-4xl font-bold'>MoneyManager</Text>
             <Text>Faça seu login para continuar</Text>
-            <Input placeholder='Nome' />
-            <Input placeholder='Senha' secureTextEntry />
-            <Button>
+            <Controller
+                control={control}
+                name="name"
+                render={({ field: { onChange, onBlur, value } }) => (
+                    <Input
+                        placeholder='Nome'
+                        onBlur={onBlur}
+                        onChangeText={onChange}
+                        value={value}
+                    />
+                )}
+            />
+            {errors.name && <Text variant="destructive">{errors.name.message}</Text>}
+            <Controller
+                control={control}
+                name="password"
+                render={({ field: { onChange, onBlur, value } }) => (
+                    <Input
+                        placeholder='Senha'
+                        secureTextEntry
+                        onBlur={onBlur}
+                        onChangeText={onChange}
+                        value={value}
+                    />
+                )}
+            />
+            {errors.password && <Text variant="destructive">{errors.password.message}</Text>}
+            <Button onPress={() => handleSubmit(onSubmit)()}>
                 <ButtonText>Entrar</ButtonText>
             </Button>
         </View>
