@@ -2,6 +2,8 @@ import { Text } from "@/components/ui/text"
 import { PrimaryLink } from "@/components/ui/primary-link"
 import { View } from "react-native"
 import { EIncomeType, EPeriodType, GetIncomeByUserIdResponse, type Income } from "../models/Income"
+import { Button } from "@/components/ui/button"
+import { Plus } from 'lucide-react'
 
 export const IncomeView = () => {
     const mockIncomes: Income[] = [
@@ -80,6 +82,14 @@ export const IncomeView = () => {
                         </View>
                     )
                 })}
+                <Button variant="secondary">
+                    <View className="flex-row items-center gap-1">
+                        <View style={{ transform: [{ translateY: 1 }] }}>
+                            <Plus size={18} color="#8a811e" strokeWidth={2} />
+                        </View>
+                        <Text>Adicionar despesa</Text>
+                    </View>
+                </Button>
             </View >
         </>
     )
