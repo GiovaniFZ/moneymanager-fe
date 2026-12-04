@@ -10,6 +10,7 @@
       "tsconfigPaths": true
     },
     "plugins": [
+      "expo-router",
       [
         "expo-splash-screen",
         {

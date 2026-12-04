@@ -1,10 +1,11 @@
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Text as ButtonText, Text } from '@/components/ui/text'
-import { Alert, View } from 'react-native'
+import { View } from 'react-native'
 import { Controller, useForm } from 'react-hook-form'
 import { User, userSchema } from '../models/User'
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useRouter } from 'expo-router';
 
 export const LoginView = () => {
     const { control, handleSubmit, formState: { errors } } = useForm<User>({
@@ -14,9 +15,10 @@ export const LoginView = () => {
             password: ''
         }
     });
+    const router = useRouter();
 
-    const onSubmit = (data: User) => {
-        Alert.alert('Sucesso', `Dados enviados:\n${JSON.stringify(data, null, 2)}`);
+    const onSubmit = () => {
+        router.push('/income');
     };
 
     return (
