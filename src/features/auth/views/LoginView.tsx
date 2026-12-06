@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { Text as ButtonText, Text } from '@/components/ui/text'
+import { Text } from '@/components/ui/text'
 import { View } from 'react-native'
 import { Controller, useForm } from 'react-hook-form'
 import { User, userSchema } from '../models/User'
@@ -20,6 +20,10 @@ export const LoginView = () => {
     const onSubmit = () => {
         router.push('/income');
     };
+
+    const handleRegisterButton = () => {
+        router.push('/register');
+    }
 
     return (
         <View className="flex p-4 gap-4 min-h-screen items-center justify-center">
@@ -53,7 +57,10 @@ export const LoginView = () => {
             />
             {errors.password && <Text variant="destructive">{errors.password.message}</Text>}
             <Button onPress={() => handleSubmit(onSubmit)()}>
-                <ButtonText>Entrar</ButtonText>
+                <Text>Entrar</Text>
+            </Button>
+            <Button variant="secondary" onPress={() => handleRegisterButton()}>
+                <Text>Fazer cadastro</Text>
             </Button>
         </View>
     )

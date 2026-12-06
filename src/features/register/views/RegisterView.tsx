@@ -1,0 +1,98 @@
+import { Text } from "@/components/ui/text"
+import { View } from "react-native"
+import { Register, registerSchema } from "../models/Register";
+import { Controller, useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { useRouter } from "expo-router";
+
+export const RegisterView = () => {
+    const { control, handleSubmit, formState: { errors } } = useForm<Register>({
+        resolver: zodResolver(registerSchema),
+        defaultValues: {
+            name: '',
+            email: '',
+            password: '',
+            passwordConfirm: ''
+        }
+    });
+
+    const router = useRouter();
+
+    const onSubmit = (data: Register) => {
+        console.log(data);
+        router.push('/');
+    }
+
+    return (
+        <View className="flex flex-col flex-1 items-center justify-center p-5">
+            <Text variant="h1">Cadastro</Text>
+            <Text>Cadastre-se no MoneyManager! É rápido, seguro e grátis.</Text>
+            <Text className="w-full text-left ml-1">Nome</Text>
+            <Controller
+                control={control}
+                name="name"
+                render={({ field: { onChange, onBlur, value } }) => (
+                    <Input
+                        placeholder='John Doe'
+                        onBlur={onBlur}
+                        onChangeText={onChange}
+                        value={value}
+                        className="mb-2"
+                    />
+                )}
+            />
+            {errors.name && <Text variant="destructive">{errors.name.message}</Text>}
+            <Text className="w-full text-left ml-1">E-Mail</Text>
+            <Controller
+                control={control}
+                name="email"
+                render={({ field: { onChange, onBlur, value } }) => (
+                    <Input
+                        placeholder='Seu e-mail'
+                        onBlur={onBlur}
+                        onChangeText={onChange}
+                        value={value}
+                        className="mb-2"
+                    />
+                )}
+            />
+            {errors.email && <Text variant="destructive">{errors.email.message}</Text>}
+            <Text className="w-full text-left ml-1">Senha</Text>
+            <Controller
+                control={control}
+                name="password"
+                render={({ field: { onChange, onBlur, value } }) => (
+                    <Input
+                        placeholder='Nova senha'
+                        onBlur={onBlur}
+                        onChangeText={onChange}
+                        value={value}
+                        secureTextEntry
+                        className="mb-2"
+                    />
+                )}
+            />
+            <Text className="w-full text-left ml-1">Repita a senha</Text>
+            {errors.password && <Text variant="destructive">{errors.password.message}</Text>}
+            <Controller
+                control={control}
+                name="passwordConfirm"
+                render={({ field: { onChange, onBlur, value } }) => (
+                    <Input
+                        placeholder='Nova senha'
+                        onBlur={onBlur}
+                        onChangeText={onChange}
+                        value={value}
+                        secureTextEntry
+                    />
+                )}
+            />
+            {errors.passwordConfirm && <Text variant="destructive">{errors.passwordConfirm.message}</Text>}
+            <Button className="mt-4" onClick={() => handleSubmit(onSubmit)()}>
+                <Text>Confirmar cadastro</Text>
+            </Button>
+        </View>
+    )
+}
