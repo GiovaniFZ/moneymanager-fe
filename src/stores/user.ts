@@ -7,8 +7,19 @@ import { isAxiosError } from 'axios';
 interface UserState {
     token: string | null;
     isLoading: boolean;
-    register: (registerData: Register) => Promise<boolean>;
+    register: (registerData: Register) => Promise<string>;
     login: (authData: Auth) => Promise<string>;
+}
+
+function handleError(error: unknown): string {
+    if (isAxiosError(error)) {
+        const message = error.response?.data?.message;
+        if (typeof message === 'string') {
+            return message;
+        }
+        return error.message;
+    }
+    return 'Login error.';
 }
 
 export const useUserStore = create<UserState>((set) => ({
@@ -27,14 +38,7 @@ export const useUserStore = create<UserState>((set) => ({
             }
             return 'success';
         } catch (error) {
-            if (isAxiosError(error)) {
-                const message = error.response?.data?.message;
-                if (typeof message === 'string') {
-                    return message;
-                }
-                return error.message;
-            }
-            return 'Login error.';
+            return handleError(error)
         } finally {
             set({
                 isLoading: false
@@ -47,9 +51,9 @@ export const useUserStore = create<UserState>((set) => ({
         });
         try {
             await api.post('/api/user/register', registerInput);
-            return true;
-        } catch {
-            return false;
+            return 'success';
+        } catch (error) {
+            return handleError(error);
         } finally {
             set({
                 isLoading: false

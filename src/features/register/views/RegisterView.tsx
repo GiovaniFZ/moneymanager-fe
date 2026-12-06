@@ -6,6 +6,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "expo-router";
+import { useUserStore } from "@/stores/user";
+import { EToastVariants, useToast } from "@/components/ui/toast";
 
 export const RegisterView = () => {
     const { control, handleSubmit, formState: { errors } } = useForm<Register>({
@@ -18,11 +20,25 @@ export const RegisterView = () => {
         }
     });
 
+    const { register } = useUserStore();
+    const { showToast } = useToast();
+
     const router = useRouter();
 
-    const onSubmit = (data: Register) => {
-        console.log(data);
-        router.push('/');
+    const onSubmit = async (data: Register) => {
+        const registerResponse = await register(data);
+        if (registerResponse === 'success') {
+            showToast({
+                message: 'Usuário criado com sucesso',
+                variant: EToastVariants.SUCCESS
+            });
+            router.push('/');
+            return;
+        }
+        showToast({
+            message: registerResponse,
+            variant: EToastVariants.ERROR
+        });
     }
 
     const handleBackButton = () => {

@@ -7,8 +7,8 @@ import { Auth, authSchema } from '../models/Auth'
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useRouter } from 'expo-router';
 import { useUserStore } from '@/stores/user'
-import { useState } from 'react'
 import { Spinner } from '@/components/spinner'
+import { EToastVariants, useToast } from '@/components/ui/toast'
 
 export const LoginView = () => {
     const { control, handleSubmit, formState: { errors } } = useForm<Auth>({
@@ -19,7 +19,7 @@ export const LoginView = () => {
         }
     });
 
-    const [error, setError] = useState('');
+    const { showToast } = useToast();
 
     const { login, isLoading } = useUserStore();
     const router = useRouter();
@@ -30,7 +30,10 @@ export const LoginView = () => {
             router.push('/income');
             return;
         }
-        setError(loginResponse);
+        showToast({
+            message: loginResponse,
+            variant: EToastVariants.ERROR
+        });
     };
 
     const handleRegisterButton = () => {
@@ -76,7 +79,6 @@ export const LoginView = () => {
                 <Text>Fazer cadastro</Text>
             </Button>
             {isLoading && <Spinner />}
-            {!!error && <Text variant="destructive">{error}</Text>}
         </View>
     )
 }
