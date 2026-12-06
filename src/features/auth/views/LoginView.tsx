@@ -3,27 +3,39 @@ import { Input } from '@/components/ui/input'
 import { Text } from '@/components/ui/text'
 import { View } from 'react-native'
 import { Controller, useForm } from 'react-hook-form'
-import { User, userSchema } from '../models/User'
+import { Auth, authSchema } from '../models/Auth'
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useRouter } from 'expo-router';
+import { useUserStore } from '@/stores/user'
+import { useState } from 'react'
 
 export const LoginView = () => {
-    const { control, handleSubmit, formState: { errors } } = useForm<User>({
-        resolver: zodResolver(userSchema),
+    const { control, handleSubmit, formState: { errors } } = useForm<Auth>({
+        resolver: zodResolver(authSchema),
         defaultValues: {
             name: '',
             password: ''
         }
     });
+
+    const [error, setError] = useState('');
+
+    const { login } = useUserStore();
     const router = useRouter();
 
-    const onSubmit = () => {
-        router.push('/income');
+    const onSubmit = async (data: Auth) => {
+        const loginResponse = await login(data);
+        if (loginResponse === 'success') {
+            router.push('/income');
+            return;
+        }
+        setError(loginResponse);
     };
 
     const handleRegisterButton = () => {
         router.push('/register');
     }
+
 
     return (
         <View className="flex p-4 gap-4 min-h-screen items-center justify-center">
@@ -62,6 +74,7 @@ export const LoginView = () => {
             <Button variant="secondary" onPress={() => handleRegisterButton()}>
                 <Text>Fazer cadastro</Text>
             </Button>
+            {!!error && <Text variant="destructive">{error}</Text>}
         </View>
     )
 }
