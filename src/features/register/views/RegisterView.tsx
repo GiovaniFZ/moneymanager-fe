@@ -25,6 +25,10 @@ export const RegisterView = () => {
         router.push('/');
     }
 
+    const handleBackButton = () => {
+        router.back();
+    }
+
     return (
         <View className="flex flex-col flex-1 items-center justify-center p-5">
             <Text variant="h1">Cadastro</Text>
@@ -90,8 +94,11 @@ export const RegisterView = () => {
                 )}
             />
             {errors.passwordConfirm && <Text variant="destructive">{errors.passwordConfirm.message}</Text>}
-            <Button className="mt-4" onClick={() => handleSubmit(onSubmit)()}>
+            <Button className="mt-4" onPress={() => handleSubmit(onSubmit)()}>
                 <Text>Confirmar cadastro</Text>
+            </Button>
+            <Button variant="secondary" className="mt-4" onPress={() => handleBackButton()}>
+                <Text>Voltar</Text>
             </Button>
         </View>
     )
