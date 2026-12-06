@@ -8,6 +8,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useRouter } from 'expo-router';
 import { useUserStore } from '@/stores/user'
 import { useState } from 'react'
+import { Spinner } from '@/components/spinner'
 
 export const LoginView = () => {
     const { control, handleSubmit, formState: { errors } } = useForm<Auth>({
@@ -20,7 +21,7 @@ export const LoginView = () => {
 
     const [error, setError] = useState('');
 
-    const { login } = useUserStore();
+    const { login, isLoading } = useUserStore();
     const router = useRouter();
 
     const onSubmit = async (data: Auth) => {
@@ -68,12 +69,13 @@ export const LoginView = () => {
                 )}
             />
             {errors.password && <Text variant="destructive">{errors.password.message}</Text>}
-            <Button onPress={() => handleSubmit(onSubmit)()}>
+            <Button onPress={() => handleSubmit(onSubmit)()} disabled={isLoading}>
                 <Text>Entrar</Text>
             </Button>
-            <Button variant="secondary" onPress={() => handleRegisterButton()}>
+            <Button variant="secondary" onPress={() => handleRegisterButton()} disabled={isLoading}>
                 <Text>Fazer cadastro</Text>
             </Button>
+            {isLoading && <Spinner />}
             {!!error && <Text variant="destructive">{error}</Text>}
         </View>
     )
