@@ -15,8 +15,8 @@ src/
         │   └── AuthRepository.ts
         │
         ├── viewmodels/           # [VM] Estado da tela, validações de UI e orquestração
-        │   └── useLoginViewModel.ts
+        │   └── useAuthViewModel.ts
         │
         └── views/                # [V] Componentes puramente visuais
-            ├── LoginView.tsx
-            └── LoginView.styles.ts
+            ├── AuthView.tsx
+            └── AuthView.styles.ts

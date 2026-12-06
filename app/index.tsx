@@ -1,3 +1,3 @@
-import { LoginView } from '@/features/auth/views/LoginView'
+import { AuthView } from '@/features/auth/views/AuthView'
 
-export default LoginView
+export default AuthView

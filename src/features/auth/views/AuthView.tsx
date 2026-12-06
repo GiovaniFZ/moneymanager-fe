@@ -10,7 +10,7 @@ import { useUserStore } from '@/stores/user'
 import { Spinner } from '@/components/spinner'
 import { EToastVariants, useToast } from '@/components/ui/toast'
 
-export const LoginView = () => {
+export const AuthView = () => {
     const { control, handleSubmit, formState: { errors } } = useForm<Auth>({
         resolver: zodResolver(authSchema),
         defaultValues: {
