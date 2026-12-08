@@ -1,26 +1,33 @@
 import { Text } from '@/components/ui/text';
-import { PrimaryLink } from '@/components/ui/primary-link';
 import { View } from 'react-native';
 import { EIncomeType } from '../models/Income';
 import { Button } from '@/components/ui/button';
-import { Plus } from 'lucide-react';
-import { useEffect } from 'react';
+import { Calendar, Plus } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { useUserStore } from '@/stores/user';
 import { getMonthList } from 'month-list';
 
 export const IncomeView = () => {
   const { fetchUserIncomes, userIncomes, monthlyResult } = useUserStore();
 
+  const [month, setMonth] = useState<number>(new Date().getMonth() + 1);
+  // eslint-disable-next-line
+  const [year, _setYear] = useState<number>(new Date().getFullYear());
+
   useEffect(() => {
-    fetchUserIncomes(12, 2026);
-  }, [fetchUserIncomes]);
+    fetchUserIncomes(month, year);
+  }, [fetchUserIncomes, month, year]);
 
   const months = getMonthList('pt', 'short');
+  const monthsLong = getMonthList('pt');
 
   return (
     <>
       <View className="flex items-center justify-center mt-3">
-        <Text variant="h3">Resultado do mês:</Text>
+        <Text
+          variant="h3"
+          testID="monthResultTextDescription"
+        >{`Resultado do mês de ${monthsLong[month - 1]}, ${year}`}</Text>
         <Text
           variant="h1"
           className={`${(monthlyResult ?? 0) < 0 ? 'text-destructive' : 'text-primary-foreground'}`}
@@ -37,13 +44,17 @@ export const IncomeView = () => {
           )}
         </Text>
         <View className="mt-4 flex flex-row gap-4 items-center">
-          {months.map((m) => (
-            <PrimaryLink href="/" key={m}>
-              {m}
-            </PrimaryLink>
+          {months.map((m, index) => (
+            <Button
+              variant={index + 1 === month ? 'active' : 'default'}
+              onPress={() => setMonth(index + 1)}
+              key={m}
+            >
+              <Text>{m}</Text>
+            </Button>
           ))}
+          <Calendar size={18} />
         </View>
-        <Text className="mt-4">Confira os lançamentos desse mês:</Text>
       </View>
       <View className="mt-2 gap-3 px-4">
         {userIncomes &&
@@ -85,7 +96,7 @@ export const IncomeView = () => {
             <View style={{ transform: [{ translateY: 1 }] }}>
               <Plus size={18} color="#8a811e" strokeWidth={2} />
             </View>
-            <Text>Adicionar despesa</Text>
+            <Text>Adicionar lançamento</Text>
           </View>
         </Button>
       </View>
