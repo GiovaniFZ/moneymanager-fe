@@ -41,7 +41,9 @@ export const IncomeView = () => {
             })}
           </Text>
         ) : (
-          <Text variant="h1">Sem dados</Text>
+          <Text variant="h1" testID="noDataText">
+            Sem dados
+          </Text>
         )}
         <View className="mt-4 flex flex-row gap-4 items-center">
           {months.map((m, index) => (

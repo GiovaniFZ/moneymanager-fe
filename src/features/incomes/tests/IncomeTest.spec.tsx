@@ -6,6 +6,8 @@ import { View as mockView } from 'react-native';
 import { mockIncomes } from '../mocks/mockIncomesResponse';
 import { IncomeView } from '../views/IncomeView';
 import { IncomeRepository } from '../repositories/IncomeRepository';
+import { AxiosHeaders, AxiosResponse } from 'axios';
+import { GetIncomeByUserIdResponse } from '../models/Income';
 
 jest.mock('react-native-reanimated', () => ({
   get View() {
@@ -97,5 +99,25 @@ describe('IncomeTest', () => {
       2026,
       null
     );
+  });
+
+  it('should show no data text when there are no incomes available', async () => {
+    jest.mocked(IncomeRepository.fetchUserIncomes).mockResolvedValue({
+      data: {
+        incomes: [],
+        monthlyResult: 0,
+      },
+      status: 200,
+      statusText: 'OK',
+      headers: new AxiosHeaders(),
+      config: {
+        headers: new AxiosHeaders(),
+      },
+    });
+
+    await makeSut();
+
+    const noDataTextElement = screen.getByTestId('noDataText');
+    expect(noDataTextElement).toBeVisible();
   });
 });
