@@ -28,21 +28,21 @@ export const IncomeView = () => {
           variant="h3"
           testID="monthResultTextDescription"
         >{`Resultado do mês de ${monthsLong[month - 1]}, ${year}`}</Text>
-        <Text
-          variant="h1"
-          className={`${(monthlyResult ?? 0) < 0 ? 'text-destructive' : 'text-primary-foreground'}`}
-          testID="monthlyResultText"
-        >
-          {monthlyResult ? (
-            monthlyResult.toLocaleString('pt-BR', {
+        {monthlyResult ? (
+          <Text
+            variant="h1"
+            className={`${(monthlyResult ?? 0) < 0 ? 'text-destructive' : 'text-primary-foreground'}`}
+            testID="monthlyResultText"
+          >
+            {monthlyResult.toLocaleString('pt-BR', {
               style: 'currency',
               currency: 'BRL',
               signDisplay: 'always',
-            })
-          ) : (
-            <Text>Sem dados</Text>
-          )}
-        </Text>
+            })}
+          </Text>
+        ) : (
+          <Text variant="h1">Sem dados</Text>
+        )}
         <View className="mt-4 flex flex-row gap-4 items-center">
           {months.map((m, index) => (
             <Button
