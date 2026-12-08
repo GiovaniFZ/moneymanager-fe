@@ -1,9 +1,11 @@
-import httpClient from '@/core/api/httpClient';
 import { Auth } from '@/features/auth/models/Auth';
 import { create } from 'zustand';
 import { Register } from '@/features/register/models/Register';
 import { isAxiosError } from 'axios';
-import { GetIncomeByUserIdResponse, Income } from '@/features/incomes/models/Income';
+import { Income } from '@/features/incomes/models/Income';
+import { RegisterRepository } from '@/features/register/repositories/RegisterRepository';
+import { IncomeRepository } from '@/features/incomes/repositories/IncomeRepository';
+import { AuthRepository } from '@/features/auth/repositories/AuthRepository';
 
 interface UserState {
     token: string | null;
@@ -36,13 +38,11 @@ export const useUserStore = create<UserState>((set, get) => ({
             isLoading: true
         });
         try {
-            const response = await httpClient.post('/api/user/login', authInput);
-            if (response.data.access_token) {
-                set({
-                    token: response.data.access_token,
-                })
-            }
-            return 'success';
+            const result = await AuthRepository.authenticate(authInput);
+            set({
+                token: result.data.access_token,
+            })
+            return 'success'
         } catch (error) {
             return handleError(error)
         } finally {
@@ -54,7 +54,7 @@ export const useUserStore = create<UserState>((set, get) => ({
     register: async (registerInput: Register) => {
         set({ isLoading: true });
         try {
-            await httpClient.post('/api/user/register', registerInput);
+            await RegisterRepository.register(registerInput);
             return 'success';
         } catch (error) {
             return handleError(error);
@@ -65,15 +65,7 @@ export const useUserStore = create<UserState>((set, get) => ({
     fetchUserIncomes: async (month: number, year: number) => {
         try {
             set({ isLoading: true })
-            const result = await httpClient.get<GetIncomeByUserIdResponse>('/api/income', {
-                params: {
-                    month,
-                    year
-                },
-                headers: {
-                    Authorization: `Bearer ${get().token}`
-                }
-            });
+            const result = await IncomeRepository.fetchUserIncomes(month, year, get().token)
             const { incomes, monthlyResult } = result.data
             set({
                 userIncomes: incomes,
