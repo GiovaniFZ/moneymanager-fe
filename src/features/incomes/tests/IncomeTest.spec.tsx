@@ -6,8 +6,7 @@ import { View as mockView } from 'react-native';
 import { mockIncomes } from '../mocks/mockIncomesResponse';
 import { IncomeView } from '../views/IncomeView';
 import { IncomeRepository } from '../repositories/IncomeRepository';
-import { AxiosHeaders, AxiosResponse } from 'axios';
-import { GetIncomeByUserIdResponse } from '../models/Income';
+import { AxiosHeaders } from 'axios';
 
 jest.mock('react-native-reanimated', () => ({
   get View() {

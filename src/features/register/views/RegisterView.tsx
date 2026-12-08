@@ -126,12 +126,12 @@ export const RegisterView = () => {
       {errors.passwordConfirm && (
         <Text variant="destructive">{errors.passwordConfirm.message}</Text>
       )}
-      <Button className="mt-4" onPress={() => handleSubmit(onSubmit)()}>
+      <Button className="mt-4 w-full" onPress={() => handleSubmit(onSubmit)()}>
         <Text>Confirmar cadastro</Text>
       </Button>
       <Button
         variant="secondary"
-        className="mt-4"
+        className="mt-4 w-full"
         onPress={() => handleBackButton()}
       >
         <Text>Voltar</Text>

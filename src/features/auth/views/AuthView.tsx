@@ -77,11 +77,16 @@ export const AuthView = () => {
       {errors.password && (
         <Text variant="destructive">{errors.password.message}</Text>
       )}
-      <Button onPress={() => handleSubmit(onSubmit)()} disabled={isLoading}>
+      <Button
+        className="w-full"
+        onPress={() => handleSubmit(onSubmit)()}
+        disabled={isLoading}
+      >
         <Text>Entrar</Text>
       </Button>
       <Button
         variant="secondary"
+        className="w-full"
         onPress={() => handleRegisterButton()}
         disabled={isLoading}
       >
