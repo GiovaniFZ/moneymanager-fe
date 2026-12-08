@@ -60,6 +60,7 @@ export const RegisterView = () => {
                         onChangeText={onChange}
                         value={value}
                         className="mb-2"
+                        testID="name"
                     />
                 )}
             />
@@ -75,6 +76,7 @@ export const RegisterView = () => {
                         onChangeText={onChange}
                         value={value}
                         className="mb-2"
+                        testID="email"
                     />
                 )}
             />
@@ -91,6 +93,7 @@ export const RegisterView = () => {
                         value={value}
                         secureTextEntry
                         className="mb-2"
+                        testID="newPassword"
                     />
                 )}
             />
@@ -106,6 +109,7 @@ export const RegisterView = () => {
                         onChangeText={onChange}
                         value={value}
                         secureTextEntry
+                        testID="repeatPassword"
                     />
                 )}
             />
