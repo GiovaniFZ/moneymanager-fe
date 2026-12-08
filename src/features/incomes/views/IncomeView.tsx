@@ -6,6 +6,7 @@ import { Calendar, Plus } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useUserStore } from '@/stores/user';
 import { getMonthList } from 'month-list';
+import { useRouter } from 'expo-router';
 
 export const IncomeView = () => {
   const { fetchUserIncomes, userIncomes, monthlyResult } = useUserStore();
@@ -14,12 +15,18 @@ export const IncomeView = () => {
   // eslint-disable-next-line
   const [year, _setYear] = useState<number>(new Date().getFullYear());
 
+  const router = useRouter();
+
   useEffect(() => {
     fetchUserIncomes(month, year);
   }, [fetchUserIncomes, month, year]);
 
   const months = getMonthList('pt', 'short');
   const monthsLong = getMonthList('pt');
+
+  const handleAddIncomeButton = () => {
+    router.push('/incomes/create');
+  };
 
   return (
     <>
@@ -93,7 +100,7 @@ export const IncomeView = () => {
               </View>
             );
           })}
-        <Button variant="secondary">
+        <Button variant="secondary" onPress={handleAddIncomeButton}>
           <View className="flex-row items-center gap-1">
             <View style={{ transform: [{ translateY: 1 }] }}>
               <Plus size={18} color="#8a811e" strokeWidth={2} />
