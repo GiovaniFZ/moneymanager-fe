@@ -1,52 +1,32 @@
 import { Text } from "@/components/ui/text"
 import { PrimaryLink } from "@/components/ui/primary-link"
 import { View } from "react-native"
-import { EIncomeType, EPeriodType, GetIncomeByUserIdResponse, type Income } from "../models/Income"
+import { EIncomeType } from "../models/Income"
 import { Button } from "@/components/ui/button"
 import { Plus } from 'lucide-react'
+import { useEffect } from "react"
+import { useUserStore } from "@/stores/user"
+import { getMonthList } from 'month-list'
 
 export const IncomeView = () => {
-    const mockIncomes: Income[] = [
-        {
-            description: 'Salário',
-            amount: 1200,
-            incomeType: EIncomeType.RECEIPT,
-            periodType: EPeriodType.FIXED,
-            date: '2026-12-01',
-        },
-        {
-            description: 'Freelance',
-            amount: 350,
-            incomeType: EIncomeType.RECEIPT,
-            periodType: EPeriodType.VARIABLE,
-            date: '2026-12-10',
-        },
-        {
-            description: 'Conta de energia',
-            amount: 180,
-            incomeType: EIncomeType.PAYMENT,
-            periodType: EPeriodType.VARIABLE,
-            date: '2026-12-12',
-        },
-    ]
+    const { fetchUserIncomes, userIncomes, monthlyResult } = useUserStore();
 
-    const mockResponse: GetIncomeByUserIdResponse = {
-        incomes: mockIncomes,
-        monthlyResult: 1300
-    }
+    useEffect(() => {
+        fetchUserIncomes(12, 2026);
+    }, [fetchUserIncomes]);
 
-    const months = ['JAN', 'FEV', 'MAR', 'ABR', 'MAI', 'JUN']
+    const months = getMonthList('pt', 'short')
 
     return (
         <>
             <View className="flex items-center justify-center mt-3">
                 <Text variant="h3">Resultado do mês:</Text>
-                <Text variant="h1" className="text-primary-foreground">
-                    {mockResponse.monthlyResult.toLocaleString('pt-BR', {
+                <Text variant="h1" className={`${(monthlyResult ?? 0) < 0 ? 'text-destructive' : 'text-primary-foreground'}`}>
+                    {monthlyResult ? monthlyResult.toLocaleString('pt-BR', {
                         style: 'currency',
                         currency: 'BRL',
                         signDisplay: 'always',
-                    })}
+                    }) : <Text>Sem dados</Text>}
                 </Text>
                 <View className="mt-4 flex flex-row gap-4 items-center">
                     {months.map((m) =>
@@ -56,7 +36,7 @@ export const IncomeView = () => {
                 <Text className="mt-4">Confira os lançamentos desse mês:</Text>
             </View>
             <View className="mt-2 gap-3 px-4">
-                {mockResponse.incomes.map((income) => {
+                {userIncomes && userIncomes.map((income) => {
                     const isReceipt = income.incomeType === EIncomeType.RECEIPT
 
                     return (

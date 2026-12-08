@@ -3,12 +3,16 @@ import { Auth } from '@/features/auth/models/Auth';
 import { create } from 'zustand';
 import { Register } from '@/features/register/models/Register';
 import { isAxiosError } from 'axios';
+import { GetIncomeByUserIdResponse, Income } from '@/features/incomes/models/Income';
 
 interface UserState {
     token: string | null;
     isLoading: boolean;
     register: (registerData: Register) => Promise<string>;
     login: (authData: Auth) => Promise<string>;
+    fetchUserIncomes: (month: number, year: number) => Promise<string>;
+    userIncomes: Income[] | null;
+    monthlyResult: number | null;
 }
 
 function handleError(error: unknown): string {
@@ -22,8 +26,10 @@ function handleError(error: unknown): string {
     return 'Login error.';
 }
 
-export const useUserStore = create<UserState>((set) => ({
+export const useUserStore = create<UserState>((set, get) => ({
     token: null,
+    monthlyResult: null,
+    userIncomes: null,
     isLoading: false,
     login: async (authInput: Auth) => {
         set({
@@ -46,18 +52,38 @@ export const useUserStore = create<UserState>((set) => ({
         }
     },
     register: async (registerInput: Register) => {
-        set({
-            isLoading: true
-        });
+        set({ isLoading: true });
         try {
             await api.post('/api/user/register', registerInput);
             return 'success';
         } catch (error) {
             return handleError(error);
         } finally {
+            set({ isLoading: false })
+        }
+    },
+    fetchUserIncomes: async (month: number, year: number) => {
+        try {
+            set({ isLoading: true })
+            const result = await api.get<GetIncomeByUserIdResponse>('/api/income', {
+                params: {
+                    month,
+                    year
+                },
+                headers: {
+                    Authorization: `Bearer ${get().token}`
+                }
+            });
+            const { incomes, monthlyResult } = result.data
             set({
-                isLoading: false
-            })
+                userIncomes: incomes,
+                monthlyResult
+            });
+            return 'success';
+        } catch (error) {
+            return handleError(error);
+        } finally {
+            set({ isLoading: false })
         }
     }
 }))
