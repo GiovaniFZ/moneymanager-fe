@@ -48,7 +48,7 @@ export const RegisterView = () => {
     return (
         <View className="flex flex-col flex-1 items-center justify-center p-5">
             <Text variant="h1">Cadastro</Text>
-            <Text>Cadastre-se no MoneyManager! É rápido, seguro e grátis.</Text>
+            <Text className="text-center">Cadastre-se no MoneyManager! É rápido, seguro e grátis.</Text>
             <Text className="w-full text-left ml-1">Nome</Text>
             <Controller
                 control={control}
