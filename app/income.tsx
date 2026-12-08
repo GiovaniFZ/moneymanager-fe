@@ -1,3 +1,3 @@
-import { IncomeView } from '@/features/incomes/views/IncomeView'
+import { IncomeView } from '@/features/incomes/views/IncomeView';
 
-export default IncomeView
+export default IncomeView;

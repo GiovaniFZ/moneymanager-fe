@@ -14,7 +14,7 @@ import { CircleCheck, X, XCircle } from 'lucide-react';
 
 export enum EToastVariants {
   SUCCESS = 'success',
-  ERROR = 'error'
+  ERROR = 'error',
 }
 
 type ToastOptions = {
@@ -71,7 +71,9 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           >
             <View className="flex-row flex-1 gap-2">
               {toast.variant === EToastVariants.ERROR && <XCircle size={18} />}
-              {toast.variant === EToastVariants.SUCCESS && <CircleCheck size={18} />}
+              {toast.variant === EToastVariants.SUCCESS && (
+                <CircleCheck size={18} />
+              )}
               <Text className="text-[#171717]">{toast.message}</Text>
             </View>
             <Pressable
@@ -96,4 +98,3 @@ export function useToast() {
   }
   return context;
 }
-

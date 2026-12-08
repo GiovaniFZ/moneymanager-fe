@@ -8,74 +8,78 @@ import { IncomeRepository } from '@/features/incomes/repositories/IncomeReposito
 import { AuthRepository } from '@/features/auth/repositories/AuthRepository';
 
 interface UserState {
-    token: string | null;
-    isLoading: boolean;
-    register: (registerData: Register) => Promise<string>;
-    login: (authData: Auth) => Promise<string>;
-    fetchUserIncomes: (month: number, year: number) => Promise<string>;
-    userIncomes: Income[] | null;
-    monthlyResult: number | null;
+  token: string | null;
+  isLoading: boolean;
+  register: (registerData: Register) => Promise<string>;
+  login: (authData: Auth) => Promise<string>;
+  fetchUserIncomes: (month: number, year: number) => Promise<string>;
+  userIncomes: Income[] | null;
+  monthlyResult: number | null;
 }
 
 function handleError(error: unknown): string {
-    if (isAxiosError(error)) {
-        const message = error.response?.data?.message;
-        if (typeof message === 'string') {
-            return message;
-        }
-        return error.message;
+  if (isAxiosError(error)) {
+    const message = error.response?.data?.message;
+    if (typeof message === 'string') {
+      return message;
     }
-    return 'Login error.';
+    return error.message;
+  }
+  return 'Login error.';
 }
 
 export const useUserStore = create<UserState>((set, get) => ({
-    token: null,
-    monthlyResult: null,
-    userIncomes: null,
-    isLoading: false,
-    login: async (authInput: Auth) => {
-        set({
-            isLoading: true
-        });
-        try {
-            const result = await AuthRepository.authenticate(authInput);
-            set({
-                token: result.data.access_token,
-            })
-            return 'success'
-        } catch (error) {
-            return handleError(error)
-        } finally {
-            set({
-                isLoading: false
-            })
-        }
-    },
-    register: async (registerInput: Register) => {
-        set({ isLoading: true });
-        try {
-            await RegisterRepository.register(registerInput);
-            return 'success';
-        } catch (error) {
-            return handleError(error);
-        } finally {
-            set({ isLoading: false })
-        }
-    },
-    fetchUserIncomes: async (month: number, year: number) => {
-        try {
-            set({ isLoading: true })
-            const result = await IncomeRepository.fetchUserIncomes(month, year, get().token)
-            const { incomes, monthlyResult } = result.data
-            set({
-                userIncomes: incomes,
-                monthlyResult
-            });
-            return 'success';
-        } catch (error) {
-            return handleError(error);
-        } finally {
-            set({ isLoading: false })
-        }
+  token: null,
+  monthlyResult: null,
+  userIncomes: null,
+  isLoading: false,
+  login: async (authInput: Auth) => {
+    set({
+      isLoading: true,
+    });
+    try {
+      const result = await AuthRepository.authenticate(authInput);
+      set({
+        token: result.data.access_token,
+      });
+      return 'success';
+    } catch (error) {
+      return handleError(error);
+    } finally {
+      set({
+        isLoading: false,
+      });
     }
-}))
+  },
+  register: async (registerInput: Register) => {
+    set({ isLoading: true });
+    try {
+      await RegisterRepository.register(registerInput);
+      return 'success';
+    } catch (error) {
+      return handleError(error);
+    } finally {
+      set({ isLoading: false });
+    }
+  },
+  fetchUserIncomes: async (month: number, year: number) => {
+    try {
+      set({ isLoading: true });
+      const result = await IncomeRepository.fetchUserIncomes(
+        month,
+        year,
+        get().token
+      );
+      const { incomes, monthlyResult } = result.data;
+      set({
+        userIncomes: incomes,
+        monthlyResult,
+      });
+      return 'success';
+    } catch (error) {
+      return handleError(error);
+    } finally {
+      set({ isLoading: false });
+    }
+  },
+}));
