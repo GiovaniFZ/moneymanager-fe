@@ -10,6 +10,7 @@ export enum EPeriodType {
 
 export interface Income {
     description: string;
+    id: string;
     amount: number;
     incomeType: EIncomeType;
     periodType: EPeriodType;

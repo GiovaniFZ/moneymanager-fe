@@ -21,7 +21,11 @@ export const IncomeView = () => {
         <>
             <View className="flex items-center justify-center mt-3">
                 <Text variant="h3">Resultado do mês:</Text>
-                <Text variant="h1" className={`${(monthlyResult ?? 0) < 0 ? 'text-destructive' : 'text-primary-foreground'}`}>
+                <Text
+                    variant="h1"
+                    className={`${(monthlyResult ?? 0) < 0 ? 'text-destructive' : 'text-primary-foreground'}`}
+                    testID="monthlyResultText"
+                >
                     {monthlyResult ? monthlyResult.toLocaleString('pt-BR', {
                         style: 'currency',
                         currency: 'BRL',
@@ -41,12 +45,12 @@ export const IncomeView = () => {
 
                     return (
                         <View
-                            key={`${income.date}-${income.description}`}
+                            key={income.id}
                             className="flex-row items-center justify-between rounded-md border border-border bg-background p-4"
                         >
                             <View>
-                                <Text className="font-medium">{income.description}</Text>
-                                <Text variant="muted">
+                                <Text testID={`description-${income.id}`} className="font-medium">{income.description}</Text>
+                                <Text variant="muted" testID="receiptDetails">
                                     {isReceipt ? 'Entrada' : 'Pagamento'}
                                     {' · '}
                                     {income.date}
