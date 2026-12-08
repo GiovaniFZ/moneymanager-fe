@@ -1,4 +1,4 @@
-import api from '@/lib/api';
+import httpClient from '@/core/api/httpClient';
 import { Auth } from '@/features/auth/models/Auth';
 import { create } from 'zustand';
 import { Register } from '@/features/register/models/Register';
@@ -36,7 +36,7 @@ export const useUserStore = create<UserState>((set, get) => ({
             isLoading: true
         });
         try {
-            const response = await api.post('/api/user/login', authInput);
+            const response = await httpClient.post('/api/user/login', authInput);
             if (response.data.access_token) {
                 set({
                     token: response.data.access_token,
@@ -54,7 +54,7 @@ export const useUserStore = create<UserState>((set, get) => ({
     register: async (registerInput: Register) => {
         set({ isLoading: true });
         try {
-            await api.post('/api/user/register', registerInput);
+            await httpClient.post('/api/user/register', registerInput);
             return 'success';
         } catch (error) {
             return handleError(error);
@@ -65,7 +65,7 @@ export const useUserStore = create<UserState>((set, get) => ({
     fetchUserIncomes: async (month: number, year: number) => {
         try {
             set({ isLoading: true })
-            const result = await api.get<GetIncomeByUserIdResponse>('/api/income', {
+            const result = await httpClient.get<GetIncomeByUserIdResponse>('/api/income', {
                 params: {
                     month,
                     year

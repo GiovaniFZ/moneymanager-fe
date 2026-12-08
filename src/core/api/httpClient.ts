@@ -1,7 +1,7 @@
 import { create } from 'axios';
 
-const api = create({
+const httpClient = create({
     baseURL: process.env.EXPO_PUBLIC_BASE_URL
 })
 
-export default api;
+export default httpClient;
