@@ -8,7 +8,7 @@ import {
   ChevronDown,
   ChevronDownIcon,
   ChevronUpIcon,
-} from 'lucide-react';
+} from 'lucide-react-native';
 import * as React from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 import { FadeIn, FadeOut, ReduceMotion } from 'react-native-reanimated';

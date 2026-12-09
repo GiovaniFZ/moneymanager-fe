@@ -2,7 +2,7 @@ import { Text } from '@/components/ui/text';
 import { View } from 'react-native';
 import { EIncomeType } from '../models/Income';
 import { Button } from '@/components/ui/button';
-import { Calendar, Plus } from 'lucide-react';
+import { Calendar, Plus } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { useUserStore } from '@/stores/user';
 import { getMonthList } from 'month-list';

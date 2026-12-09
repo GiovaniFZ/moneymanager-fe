@@ -1,6 +1,6 @@
 import { TextClassContext } from '@/components/ui/text';
 import { cn } from '@/lib/utils';
-import type { LucideIcon, LucideProps } from 'lucide-react';
+import type { LucideIcon, LucideProps } from 'lucide-react-native';
 import { styled } from 'nativewind';
 import * as React from 'react';
 import { Platform } from 'react-native';
@@ -32,7 +32,7 @@ const StyledIconImpl = styled(IconImpl, {
  * @component
  * @example
  * ```tsx
- * import { ArrowRight } from 'lucide-react';
+ * import { ArrowRight } from 'lucide-react-native';
  * import { Icon } from '@/components/ui/icon';
  *
  * <Icon as={ArrowRight} className="text-red-500" size={16} />

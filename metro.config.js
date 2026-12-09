@@ -1,8 +1,10 @@
 // Learn more https://docs.expo.io/guides/customizing-metro
-const { getDefaultConfig } = require('expo/metro-config');
-const { withNativewind } = require('nativewind/metro');
+import { dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { getDefaultConfig } from 'expo/metro-config';
+import { withNativewind } from 'nativewind/metro';
 
 /** @type {import('expo/metro-config').MetroConfig} */
-const config = getDefaultConfig(__dirname);
+const config = getDefaultConfig(dirname(fileURLToPath(import.meta.url)));
 
-module.exports = withNativewind(config);
+export default withNativewind(config);

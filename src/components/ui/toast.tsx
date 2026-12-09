@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils';
 import { Pressable, Text, View } from 'react-native';
 import Animated, { SlideInRight } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { CircleCheck, X, XCircle } from 'lucide-react';
+import { CircleCheck, X, XCircle } from 'lucide-react-native';
 
 export enum EToastVariants {
   SUCCESS = 'success',
