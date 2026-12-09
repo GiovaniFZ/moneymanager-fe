@@ -19,7 +19,7 @@ import {
 } from '@/features/incomes/models/Income';
 import { useUserStore } from '@/stores/user';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { router } from 'expo-router';
+import { useRouter } from 'expo-router';
 import { Controller, useForm } from 'react-hook-form';
 import { View } from 'react-native';
 
@@ -40,6 +40,7 @@ export const CreateIncomeView = () => {
 
   const { createUserIncome } = useUserStore();
   const { showToast } = useToast();
+  const router = useRouter();
 
   const incomeTypes = [
     {
@@ -96,6 +97,7 @@ export const CreateIncomeView = () => {
             onBlur={onBlur}
             onChangeText={onChange}
             value={value}
+            testID="descriptionInput"
           />
         )}
       />
@@ -113,6 +115,7 @@ export const CreateIncomeView = () => {
             onChangeText={(text) => onChange(text)}
             keyboardType="number-pad"
             value={String(value)}
+            testID="valueInput"
           />
         )}
       />
@@ -129,7 +132,7 @@ export const CreateIncomeView = () => {
             onValueChange={(option) => onChange(option?.value)}
             value={incomeTypes.find((option) => option.value === value)}
           >
-            <SelectTrigger className="w-full">
+            <SelectTrigger className="w-full" testID="incomeTypeSelect">
               <SelectValue placeholder="Recebimento de valor" />
             </SelectTrigger>
             <SelectContent>
@@ -162,7 +165,7 @@ export const CreateIncomeView = () => {
             onValueChange={(option) => onChange(option?.value)}
             value={periodTypes.find((option) => option.value === value)}
           >
-            <SelectTrigger className="w-full">
+            <SelectTrigger className="w-full" testID="periodTypeSelect">
               <SelectValue placeholder="Selecione um tipo de período" />
             </SelectTrigger>
             <SelectContent>
