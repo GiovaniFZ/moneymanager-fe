@@ -10,12 +10,14 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Text } from '@/components/ui/text';
+import { EToastVariants, useToast } from '@/components/ui/toast';
 import {
   createIncomeSchema,
   CreateIncomeInput,
   EIncomeType,
   EPeriodType,
 } from '@/features/incomes/models/Income';
+import { useUserStore } from '@/stores/user';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { router } from 'expo-router';
 import { Controller, useForm } from 'react-hook-form';
@@ -35,6 +37,9 @@ export const CreateIncomeView = () => {
       incomeType: EIncomeType.RECEIPT,
     },
   });
+
+  const { createUserIncome } = useUserStore();
+  const { showToast } = useToast();
 
   const incomeTypes = [
     {
@@ -58,8 +63,20 @@ export const CreateIncomeView = () => {
     },
   ];
 
-  const onSubmit = (data: CreateIncomeInput) => {
-    console.log(data);
+  const onSubmit = async (data: CreateIncomeInput) => {
+    const result = await createUserIncome(data);
+    if (result === 'success') {
+      showToast({
+        message: 'Criado com sucesso!',
+        variant: EToastVariants.SUCCESS,
+      });
+      router.push('/income');
+    } else {
+      showToast({
+        message: result,
+        variant: EToastVariants.ERROR,
+      });
+    }
   };
 
   const handleBack = () => {

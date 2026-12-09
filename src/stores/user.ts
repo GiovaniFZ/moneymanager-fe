@@ -2,7 +2,7 @@ import { Auth } from '@/features/auth/models/Auth';
 import { create } from 'zustand';
 import { Register } from '@/features/register/models/Register';
 import { isAxiosError } from 'axios';
-import { Income } from '@/features/incomes/models/Income';
+import { CreateIncomeInput, Income } from '@/features/incomes/models/Income';
 import { RegisterRepository } from '@/features/register/repositories/RegisterRepository';
 import { IncomeRepository } from '@/features/incomes/repositories/IncomeRepository';
 import { AuthRepository } from '@/features/auth/repositories/AuthRepository';
@@ -10,11 +10,12 @@ import { AuthRepository } from '@/features/auth/repositories/AuthRepository';
 interface UserState {
   token: string | null;
   isLoading: boolean;
+  userIncomes: Income[] | null;
+  monthlyResult: number | null;
   register: (registerData: Register) => Promise<string>;
   login: (authData: Auth) => Promise<string>;
   fetchUserIncomes: (month: number, year: number) => Promise<string>;
-  userIncomes: Income[] | null;
-  monthlyResult: number | null;
+  createUserIncome: (params: CreateIncomeInput) => Promise<string>;
 }
 
 function handleError(error: unknown): string {
@@ -75,6 +76,17 @@ export const useUserStore = create<UserState>((set, get) => ({
         userIncomes: incomes,
         monthlyResult,
       });
+      return 'success';
+    } catch (error) {
+      return handleError(error);
+    } finally {
+      set({ isLoading: false });
+    }
+  },
+  createUserIncome: async (params: CreateIncomeInput) => {
+    try {
+      set({ isLoading: true });
+      await IncomeRepository.createUserIncome(params, get().token);
       return 'success';
     } catch (error) {
       return handleError(error);
