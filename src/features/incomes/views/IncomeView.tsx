@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react';
 import { useUserStore } from '@/stores/user';
 import { getMonthList } from 'month-list';
 import { useRouter } from 'expo-router';
+import { DateFormatter } from '@/utils/dateFormatter';
 
 export const IncomeView = () => {
   const { fetchUserIncomes, userIncomes, monthlyResult } = useUserStore();
@@ -85,7 +86,7 @@ export const IncomeView = () => {
                   <Text variant="muted" testID="receiptDetails">
                     {isReceipt ? 'Entrada' : 'Pagamento'}
                     {' · '}
-                    {income.date}
+                    {DateFormatter.formatDateToSlash(income.date)}
                   </Text>
                 </View>
                 <Text
