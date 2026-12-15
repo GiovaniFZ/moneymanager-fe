@@ -15,6 +15,7 @@ export const IncomeView = () => {
   const [month, setMonth] = useState<number>(new Date().getMonth() + 1);
   // eslint-disable-next-line
   const [year, _setYear] = useState<number>(new Date().getFullYear());
+  const [isCalendarOpen, setIsCalendarOpen] = useState<boolean>(false);
 
   const router = useRouter();
 
@@ -27,6 +28,10 @@ export const IncomeView = () => {
 
   const handleAddIncomeButton = () => {
     router.push('/incomes/create');
+  };
+
+  const handleCalendarClick = () => {
+    setIsCalendarOpen(!isCalendarOpen);
   };
 
   return (
@@ -53,6 +58,14 @@ export const IncomeView = () => {
             Sem dados
           </Text>
         )}
+        <View className="mt-4 inline-flex h-10 w-10 items-center justify-center rounded-full border border-gray-300">
+          <Calendar size={18} onPress={handleCalendarClick} />
+        </View>
+        {isCalendarOpen && (
+          <View className="mt-4">
+            <Text>Calendário</Text>
+          </View>
+        )}
         <View className="mt-4 flex flex-row gap-4 items-center">
           {months.map((m, index) => (
             <Button
@@ -63,7 +76,6 @@ export const IncomeView = () => {
               <Text>{m}</Text>
             </Button>
           ))}
-          <Calendar size={18} />
         </View>
       </View>
       <View className="mt-2 gap-3 px-4">
