@@ -3,18 +3,18 @@ import { View } from 'react-native';
 import { EIncomeType } from '../models/Income';
 import { Button } from '@/components/ui/button';
 import { Calendar, Plus } from 'lucide-react-native';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useUserStore } from '@/stores/user';
 import { getMonthList } from 'month-list';
 import { useRouter } from 'expo-router';
 import { DateFormatter } from '@/utils/dateFormatter';
+import { Popover } from '@/components/ui/popover';
 
 export const IncomeView = () => {
   const { fetchUserIncomes, userIncomes, monthlyResult } = useUserStore();
 
   const [month, setMonth] = useState<number>(new Date().getMonth() + 1);
-  // eslint-disable-next-line
-  const [year, _setYear] = useState<number>(new Date().getFullYear());
+  const [year, setYear] = useState<number>(new Date().getFullYear());
   const [isCalendarOpen, setIsCalendarOpen] = useState<boolean>(false);
 
   const router = useRouter();
@@ -33,6 +33,16 @@ export const IncomeView = () => {
   const handleCalendarClick = () => {
     setIsCalendarOpen(!isCalendarOpen);
   };
+
+  const handleYearCalendarPress = (y: number) => {
+    setYear(y);
+    setIsCalendarOpen(false);
+  };
+
+  const years = useMemo(() => {
+    const currentYear = new Date().getFullYear();
+    return Array.from({ length: 20 }, (_, index) => currentYear - index);
+  }, []);
 
   return (
     <>
@@ -62,9 +72,13 @@ export const IncomeView = () => {
           <Calendar size={18} onPress={handleCalendarClick} />
         </View>
         {isCalendarOpen && (
-          <View className="mt-4">
-            <Text>Calendário</Text>
-          </View>
+          <Popover className="grid grid-cols-3 gap-2 m-4 p-2 border border-secondary rounded-2xl">
+            {years.map((y) => (
+              <View key={y}>
+                <Button onPress={() => handleYearCalendarPress(y)}>{y}</Button>
+              </View>
+            ))}
+          </Popover>
         )}
         <View className="mt-4 flex flex-row gap-4 items-center">
           {months.map((m, index) => (
