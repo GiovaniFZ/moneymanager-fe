@@ -120,4 +120,15 @@ describe('IncomeTest', () => {
     const noDataTextElement = screen.getByTestId('noDataText');
     expect(noDataTextElement).toBeVisible();
   });
+
+  it('should show the calendar years when calendar icon is pressed', async () => {
+    jest.setSystemTime(new Date(2026, 10, 1));
+    await makeSut();
+
+    const calendarIcon = screen.getByTestId('calendarIcon');
+    await fireEvent.press(calendarIcon);
+
+    expect(screen.getByText('2026')).toBeVisible();
+    expect(screen.getByText('2025')).toBeVisible();
+  });
 });

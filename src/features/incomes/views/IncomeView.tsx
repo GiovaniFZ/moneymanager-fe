@@ -1,5 +1,5 @@
 import { Text } from '@/components/ui/text';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { EIncomeType } from '../models/Income';
 import { Button } from '@/components/ui/button';
 import { Calendar, PencilIcon, Plus, Trash2 } from 'lucide-react-native';
@@ -69,13 +69,22 @@ export const IncomeView = () => {
           </Text>
         )}
         <View className="mt-4 inline-flex h-10 w-10 items-center justify-center rounded-full border border-gray-300">
-          <Calendar size={18} onPress={handleCalendarClick} />
+          <Pressable
+            testID="calendarIcon"
+            onPress={handleCalendarClick}
+            accessibilityRole="button"
+            accessibilityLabel="Selecionar ano"
+          >
+            <Calendar size={18} />
+          </Pressable>
         </View>
         {isCalendarOpen && (
           <Popover className="grid grid-cols-3 gap-2 m-4 p-2 border border-secondary rounded-2xl">
             {years.map((y) => (
               <View key={y}>
-                <Button onPress={() => handleYearCalendarPress(y)}>{y}</Button>
+                <Button onPress={() => handleYearCalendarPress(y)}>
+                  <Text>{y}</Text>
+                </Button>
               </View>
             ))}
           </Popover>
