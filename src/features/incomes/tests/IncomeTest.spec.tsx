@@ -13,6 +13,7 @@ jest.mock('react-native-reanimated', () => ({
     return mockView;
   },
   SlideInRight: { duration: jest.fn() },
+  createAnimatedComponent: jest.fn(),
 }));
 
 jest.mock('@/features/incomes/repositories/IncomeRepository', () => ({

@@ -2,7 +2,7 @@ import { Text } from '@/components/ui/text';
 import { View } from 'react-native';
 import { EIncomeType } from '../models/Income';
 import { Button } from '@/components/ui/button';
-import { Calendar, Plus } from 'lucide-react-native';
+import { Calendar, PencilIcon, Plus, Trash2 } from 'lucide-react-native';
 import { useEffect, useMemo, useState } from 'react';
 import { useUserStore } from '@/stores/user';
 import { getMonthList } from 'month-list';
@@ -115,15 +115,19 @@ export const IncomeView = () => {
                     {DateFormatter.formatDateToSlash(income.date)}
                   </Text>
                 </View>
-                <Text
-                  className={`font-semibold ${isReceipt ? 'text-primary-foreground' : 'text-destructive'}`}
-                >
-                  {isReceipt ? '+' : '-'}
-                  {income.amount.toLocaleString('pt-BR', {
-                    style: 'currency',
-                    currency: 'BRL',
-                  })}
-                </Text>
+                <View className="flex flex-row gap-8 items-center">
+                  <Text
+                    className={`font-semibold ${isReceipt ? 'text-primary-foreground' : 'text-destructive'}`}
+                  >
+                    {isReceipt ? '+' : '-'}
+                    {income.amount.toLocaleString('pt-BR', {
+                      style: 'currency',
+                      currency: 'BRL',
+                    })}
+                  </Text>
+                  <PencilIcon size={18} />
+                  <Trash2 size={18} />
+                </View>
               </View>
             );
           })}
