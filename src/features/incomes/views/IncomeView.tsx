@@ -9,9 +9,24 @@ import { getMonthList } from 'month-list';
 import { useRouter } from 'expo-router';
 import { DateFormatter } from '@/utils/dateFormatter';
 import { Popover } from '@/components/ui/popover';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
+import { EToastVariants, useToast } from '@/components/ui/toast';
 
 export const IncomeView = () => {
-  const { fetchUserIncomes, userIncomes, monthlyResult } = useUserStore();
+  const { fetchUserIncomes, userIncomes, monthlyResult, deleteUserIncome } =
+    useUserStore();
+
+  const { showToast } = useToast();
 
   const [month, setMonth] = useState<number>(new Date().getMonth() + 1);
   const [year, setYear] = useState<number>(new Date().getFullYear());
@@ -32,6 +47,21 @@ export const IncomeView = () => {
 
   const handleCalendarClick = () => {
     setIsCalendarOpen(!isCalendarOpen);
+  };
+
+  const onDelete = async (id: string) => {
+    const result = await deleteUserIncome(id);
+    if (result !== 'success') {
+      showToast({
+        message: 'Erro ao excluir o lançamento!',
+        variant: EToastVariants.ERROR,
+      });
+    } else {
+      showToast({
+        message: 'Excluído com sucesso!',
+        variant: EToastVariants.SUCCESS,
+      });
+    }
   };
 
   const handleYearCalendarPress = (y: number) => {
@@ -135,7 +165,29 @@ export const IncomeView = () => {
                     })}
                   </Text>
                   <PencilIcon size={18} />
-                  <Trash2 size={18} />
+                  <AlertDialog>
+                    <AlertDialogTrigger>
+                      <Trash2 size={18} />
+                    </AlertDialogTrigger>
+                    <AlertDialogContent>
+                      <AlertDialogHeader>
+                        <AlertDialogTitle>
+                          Tem certeza que deseja excluir esse lançamento?
+                        </AlertDialogTitle>
+                        <AlertDialogDescription>
+                          Essa ação não pode ser desfeita.
+                        </AlertDialogDescription>
+                      </AlertDialogHeader>
+                      <AlertDialogFooter>
+                        <AlertDialogCancel>
+                          <Text>Cancelar</Text>
+                        </AlertDialogCancel>
+                        <AlertDialogAction onPress={() => onDelete(income.id)}>
+                          <Text>Excluir</Text>
+                        </AlertDialogAction>
+                      </AlertDialogFooter>
+                    </AlertDialogContent>
+                  </AlertDialog>
                 </View>
               </View>
             );

@@ -6,6 +6,7 @@ import { CreateIncomeInput, Income } from '@/features/incomes/models/Income';
 import { RegisterRepository } from '@/features/register/repositories/RegisterRepository';
 import { IncomeRepository } from '@/features/incomes/repositories/IncomeRepository';
 import { AuthRepository } from '@/features/auth/repositories/AuthRepository';
+import { getMonthlyResult } from '@/utils/getMonthlyResult';
 
 interface UserState {
   token: string | null;
@@ -16,6 +17,7 @@ interface UserState {
   login: (authData: Auth) => Promise<string>;
   fetchUserIncomes: (month: number, year: number) => Promise<string>;
   createUserIncome: (params: CreateIncomeInput) => Promise<string>;
+  deleteUserIncome: (id: string) => Promise<string>;
 }
 
 function handleError(error: unknown): string {
@@ -87,6 +89,23 @@ export const useUserStore = create<UserState>((set, get) => ({
     try {
       set({ isLoading: true });
       await IncomeRepository.createUserIncome(params, get().token);
+      return 'success';
+    } catch (error) {
+      return handleError(error);
+    } finally {
+      set({ isLoading: false });
+    }
+  },
+  deleteUserIncome: async (id: string) => {
+    try {
+      set({ isLoading: true });
+      await IncomeRepository.deleteUserIncome(id, get().token);
+      const userIncomesFiltered =
+        get().userIncomes?.filter((income) => income.id !== id) ?? null;
+      set(() => ({
+        userIncomes: userIncomesFiltered,
+        monthlyResult: getMonthlyResult(userIncomesFiltered),
+      }));
       return 'success';
     } catch (error) {
       return handleError(error);

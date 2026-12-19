@@ -27,4 +27,11 @@ export class IncomeRepository {
       },
     });
   }
+  static async deleteUserIncome(id: string, token: string | null) {
+    return await httpClient.delete(`/api/income/${id}`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+  }
 }
